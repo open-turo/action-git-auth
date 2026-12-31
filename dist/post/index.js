@@ -30808,7 +30808,7 @@ function getExecOutput(commandLine, args, options) {
 // This removes the entire section of the git config with our URL rewrites
 async function run() {
     const section = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getState */ .Gu("git_config_section")
-    if (!/^url\./.test(section)) {
+    if (!section.startsWith("url.")) {
         _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .setFailed */ .C1("No git_config_section state found")
         return
     }
