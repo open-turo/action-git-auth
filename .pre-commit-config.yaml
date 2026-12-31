@@ -17,14 +17,14 @@ repos:
     hooks:
       - id: oxlint
         name: oxlint
-        entry: npx --no oxlint --quiet --no-error-on-unmatched-pattern
+        entry: npm exec -- oxlint --quiet --no-error-on-unmatched-pattern
         language: system
         types_or: [javascript, jsx, ts, tsx]
         exclude: ^dist/
         stages: [pre-commit]
       - id: oxfmt
         name: oxfmt
-        entry: npx --no oxfmt --no-error-on-unmatched-pattern
+        entry: npm exec -- oxfmt --no-error-on-unmatched-pattern
         language: system
         types_or:
           - javascript
