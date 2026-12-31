@@ -7,8 +7,9 @@
   "scripts": {
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "eslint && npm run lint:format",
+    "lint": "npm run lint:oxlint && npm run lint:format",
     "lint:format": "npm run format:check",
+    "lint:oxlint": "oxlint",
     "prepare": "ncc build src/index.js -o dist/main --source-map --license licenses.txt && ncc build src/remove.js -o dist/post --source-map",
     "test": "vitest run",
     "all": "npm run lint && npm run prepare && npm run test"
@@ -34,12 +35,14 @@
     "@actions/github": "9.1.1"
   },
   "devDependencies": {
-    "@open-turo/eslint-config-typescript": "24.1.0",
     "@vercel/ncc": "0.45.0",
     "@vitest/coverage-v8": "5.0.5",
-    "eslint": "9.39.5",
-    "globals": "17.13.0",
+    "eslint-plugin-n": "18.5.0",
+    "eslint-plugin-perfectionist": "5.13.0",
+    "eslint-plugin-unicorn": "56.0.1",
     "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "oxlint-plugin-complexity": "4.2.1",
     "vitest": "5.0.5"
   },
   "engines": {

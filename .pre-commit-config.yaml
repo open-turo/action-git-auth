@@ -15,6 +15,13 @@ repos:
           )$
   - repo: local
     hooks:
+      - id: oxlint
+        name: oxlint
+        entry: npx --no oxlint --fix --quiet --no-error-on-unmatched-pattern
+        language: system
+        types_or: [javascript, jsx, ts, tsx]
+        exclude: ^dist/
+        stages: [pre-commit]
       - id: oxfmt
         name: oxfmt
         entry: npx --no oxfmt --no-error-on-unmatched-pattern
