@@ -22,4 +22,8 @@ export default [
             "n/no-unpublished-import": "off",
         },
     },
+    {
+        // oxfmt formats now (`npm run format`)
+        rules: { "prettier/prettier": "off" },
+    },
 ]
